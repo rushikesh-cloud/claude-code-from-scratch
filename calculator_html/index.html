@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Calculator</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #f4f4f4;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+      margin: 0;
+    }
+    .calculator {
+      background: #fff;
+      padding: 20px;
+      border-radius: 12px;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.12);
+      width: 320px;
+    }
+    .calculator h1 {
+      margin-top: 0;
+      font-size: 24px;
+      text-align: center;
+    }
+    input, select, button {
+      width: 100%;
+      padding: 10px;
+      margin: 8px 0;
+      box-sizing: border-box;
+      font-size: 16px;
+    }
+    button {
+      cursor: pointer;
+      border: none;
+      border-radius: 6px;
+      background: #2563eb;
+      color: white;
+    }
+    button:hover {
+      background: #1d4ed8;
+    }
+    .result {
+      margin-top: 12px;
+      padding: 10px;
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      border-radius: 6px;
+      min-height: 24px;
+    }
+    .hint {
+      font-size: 13px;
+      color: #475569;
+      margin-top: -2px;
+      margin-bottom: 8px;
+    }
+  </style>
+</head>
+<body>
+  <div class="calculator">
+    <h1>Calculator</h1>
+    <input type="number" id="num1" placeholder="Enter first number" />
+    <div class="hint">For sin/cos/exp, only the first number is used.</div>
+    <input type="number" id="num2" placeholder="Enter second number" />
+    <select id="operation">
+      <option value="add">Add</option>
+      <option value="sub">Subtract</option>
+      <option value="mul">Multiply</option>
+      <option value="div">Divide</option>
+      <option value="exp">Exponent (num1 ^ num2)</option>
+      <option value="sin">Sine (sin num1)</option>
+      <option value="cos">Cosine (cos num1)</option>
+    </select>
+    <button onclick="calculate()">Calculate</button>
+    <div class="result" id="result">Result will appear here</div>
+  </div>
+
+  <script>
+    function calculate() {
+      const num1 = parseFloat(document.getElementById('num1').value);
+      const num2 = parseFloat(document.getElementById('num2').value);
+      const operation = document.getElementById('operation').value;
+      const resultDiv = document.getElementById('result');
+
+      if (isNaN(num1)) {
+        resultDiv.textContent = 'Please enter the first number.';
+        return;
+      }
+
+      let result;
+      switch (operation) {
+        case 'add':
+        case 'sub':
+        case 'mul':
+        case 'div':
+        case 'exp':
+          if (isNaN(num2)) {
+            resultDiv.textContent = 'Please enter the second number.';
+            return;
+          }
+          break;
+      }
+
+      switch (operation) {
+        case 'add':
+          result = num1 + num2;
+          break;
+        case 'sub':
+          result = num1 - num2;
+          break;
+        case 'mul':
+          result = num1 * num2;
+          break;
+        case 'div':
+          if (num2 === 0) {
+            resultDiv.textContent = 'Cannot divide by zero.';
+            return;
+          }
+          result = num1 / num2;
+          break;
+        case 'exp':
+          result = Math.pow(num1, num2);
+          break;
+        case 'sin':
+          result = Math.sin(num1);
+          break;
+        case 'cos':
+          result = Math.cos(num1);
+          break;
+        default:
+          resultDiv.textContent = 'Invalid operation.';
+          return;
+      }
+
+      resultDiv.textContent = `Result: ${result}`;
+    }
+  </script>
+</body>
+</html>
